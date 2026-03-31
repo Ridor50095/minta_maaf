@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Hey, Maaf Ya!! 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blue:    #3b9eff;
+      --blue2:   #0075ff;
+      --teal:    #00d4c8;
+      --pink:    #ff6eb4;
+      --yellow:  #ffe45e;
+      --purple:  #c084fc;
+      --white:   #ffffff;
+      --dark:    #1a1f36;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #f0f8ff;
+      overflow-x: hidden;
+    }
+
+    /* ========== STAR BG ========== */
+    .starbg {
+      position: fixed; inset:0; z-index:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .star {
+      position:absolute;
+      border-radius:50%;
+      animation: twinkle ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity:.15; transform:scale(1); }
+      to   { opacity:.6;  transform:scale(1.4); }
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      position:relative; z-index:1;
+      min-height:100svh;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      padding:2rem 1.5rem;
+      text-align:center;
+      background: linear-gradient(135deg,#3b9eff 0%,#0075ff 40%,#00d4c8 100%);
+      overflow:hidden;
+    }
+
+    /* wavy top blob */
+    .hero-blob {
+      position:absolute;
+      border-radius:50%;
+      filter:blur(60px);
+      pointer-events:none;
+    }
+    .hero-blob.b1 { width:300px; height:300px; background:rgba(255,110,180,.35); top:-80px; right:-80px; }
+    .hero-blob.b2 { width:220px; height:220px; background:rgba(255,228,94,.25); bottom:-60px; left:-60px; }
+
+    .hero-sticker {
+      font-size:5.5rem;
+      animation: wiggle 1.8s ease-in-out infinite;
+      display:block; margin-bottom:.6rem;
+      filter:drop-shadow(0 10px 20px rgba(0,0,0,.25));
+    }
+    @keyframes wiggle {
+      0%,100% { transform:rotate(-8deg) scale(1); }
+      50%      { transform:rotate(8deg) scale(1.1); }
+    }
+
+    .hero-badge {
+      background:rgba(255,255,255,.2);
+      backdrop-filter:blur(8px);
+      border:2px solid rgba(255,255,255,.4);
+      border-radius:999px;
+      padding:.35rem 1.2rem;
+      font-size:.8rem;
+      font-weight:700;
+      color:white;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:1rem;
+    }
+
+    .hero h1 {
+      font-family:'Fredoka One', cursive;
+      font-size:clamp(2.6rem,9vw,4rem);
+      color:white;
+      line-height:1.1;
+      text-shadow:0 4px 20px rgba(0,0,0,.2);
+      margin-bottom:.8rem;
+    }
+    .hero h1 .name { color:var(--yellow); }
+
+    .hero-sub {
+      color:rgba(255,255,255,.88);
+      font-size:.98rem;
+      line-height:1.75;
+      max-width:300px;
+      margin-bottom:2rem;
+    }
+
+    .arrow-anim {
+      color:rgba(255,255,255,.7);
+      font-size:2rem;
+      animation:arrowBounce 1.1s ease-in-out infinite;
+    }
+    @keyframes arrowBounce {
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(8px);}
+    }
+
+    /* ========== SECTION WRAP ========== */
+    .wrap {
+      position:relative; z-index:1;
+      max-width:500px; margin:0 auto;
+      padding:2.5rem 1.3rem;
+    }
+
+    .chip {
+      display:inline-block;
+      background:var(--blue);
+      color:white;
+      font-size:.72rem;
+      font-weight:700;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      padding:.3rem 1rem;
+      border-radius:999px;
+      margin-bottom:.6rem;
+    }
+    .chip.pink  { background:var(--pink); }
+    .chip.teal  { background:var(--teal); color:var(--dark); }
+    .chip.purple{ background:var(--purple); }
+    .chip.yellow{ background:var(--yellow); color:var(--dark); }
+
+    .sec-title {
+      font-family:'Fredoka One', cursive;
+      font-size:2rem;
+      color:var(--dark);
+      line-height:1.2;
+      margin-bottom:1.2rem;
+    }
+
+    /* ========== CARD BASE ========== */
+    .card {
+      background:white;
+      border-radius:28px;
+      padding:1.8rem 1.5rem;
+      box-shadow:0 8px 40px rgba(59,158,255,.15);
+    }
+
+    /* ========== PHOTO GRID ========== */
+    .pgrid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .pslot, .pslot-wide {
+      border-radius:18px;
+      overflow:hidden;
+      background:linear-gradient(135deg,#dff0fb,#c8e6f9);
+      border:2.5px solid transparent;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      position:relative;
+      transition:transform .2s, box-shadow .2s;
+    }
+    .pslot { aspect-ratio:1; }
+    .pslot-wide { aspect-ratio:16/9; }
+    .pslot:hover, .pslot-wide:hover { transform:scale(1.03); box-shadow:0 6px 24px rgba(59,158,255,.25); }
+    .pslot img, .pslot-wide img {
+      position:absolute; inset:0;
+      width:100%; height:100%; object-fit:cover;
+    }
+
+    /* ========== SPEECH BUBBLE LETTER ========== */
+    .bubble-letter {
+      background:linear-gradient(135deg,#e0f3ff,#cde9fd);
+      border-radius:28px 28px 28px 4px;
+      padding:1.8rem 1.5rem;
+      position:relative;
+      box-shadow:0 6px 30px rgba(59,158,255,.12);
+    }
+    .bubble-letter::after {
+      content:'';
+      position:absolute;
+      bottom:-22px; left:24px;
+      border:12px solid transparent;
+      border-top-color:#cde9fd;
+      border-right-color:#cde9fd;
+    }
+
+    .bubble-letter p {
+      font-size:1rem;
+      line-height:1.8;
+      color:var(--dark);
+    }
+    .bubble-letter .hl {
+      background:var(--yellow);
+      border-radius:6px;
+      padding:.05em .4em;
+      font-weight:700;
+    }
+
+    .sender-row {
+      display:flex; align-items:center; gap:10px;
+      margin-top:2rem;
+    }
+    .sender-avatar {
+      width:42px; height:42px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--blue),var(--teal));
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.4rem;
+      flex-shrink:0;
+    }
+    .sender-name {
+      font-family:'Fredoka One', cursive;
+      font-size:1.1rem;
+      color:var(--blue2);
+    }
+    .sender-name small {
+      display:block;
+      font-family:'Quicksand', sans-serif;
+      font-size:.75rem;
+      font-weight:600;
+      color:#888;
+    }
+
+    /* ========== STICKER REASONS ========== */
+    .reason-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .reason-card {
+      background:white;
+      border-radius:20px;
+      padding:1.1rem 1rem;
+      text-align:center;
+      box-shadow:0 4px 20px rgba(0,0,0,.07);
+      border:2px solid transparent;
+      transition:transform .2s, border-color .2s;
+      cursor:default;
+    }
+    .reason-card:hover { transform:translateY(-4px); border-color:var(--blue); }
+    .reason-card .rc-emoji { font-size:2.2rem; display:block; margin-bottom:.5rem; }
+    .reason-card .rc-text { font-size:.82rem; font-weight:700; color:var(--dark); line-height:1.4; }
+
+    /* ========== PROMISE CARD ========== */
+    .promise-card {
+      background:linear-gradient(135deg,#3b9eff,#0075ff,#00d4c8);
+      border-radius:28px;
+      padding:2rem 1.5rem;
+      text-align:center;
+      box-shadow:0 12px 50px rgba(59,158,255,.4);
+      position:relative;
+      overflow:hidden;
+    }
+    .promise-card::before {
+      content:'🎊';
+      position:absolute; top:-10px; right:-10px;
+      font-size:7rem; opacity:.08;
+    }
+    .promise-card .sec-title { color:white; }
+
+    .promise-list {
+      list-style:none;
+      display:flex; flex-direction:column; gap:10px;
+      margin:1rem 0 1.8rem;
+    }
+    .promise-list li {
+      background:rgba(255,255,255,.15);
+      backdrop-filter:blur(6px);
+      border:1.5px solid rgba(255,255,255,.25);
+      border-radius:16px;
+      padding:.8rem 1rem;
+      color:white;
+      font-size:.92rem;
+      font-weight:600;
+      display:flex; align-items:center; gap:10px;
+      text-align:left;
+    }
+    .promise-list li .pi { font-size:1.3rem; }
+
+    /* big button */
+    .big-btn {
+      display:inline-flex; align-items:center; gap:8px;
+      background:white;
+      color:var(--blue2);
+      font-family:'Fredoka One', cursive;
+      font-size:1.1rem;
+      padding:1rem 2.2rem;
+      border-radius:999px;
+      border:none; cursor:pointer;
+      box-shadow:0 8px 28px rgba(0,0,0,.2);
+      transition:transform .2s, box-shadow .2s;
+      position:relative; overflow:hidden;
+    }
+    .big-btn:hover { transform:scale(1.07); box-shadow:0 14px 36px rgba(0,0,0,.28); }
+    .big-btn:active { transform:scale(.97); }
+    .big-btn .ripple {
+      position:absolute; border-radius:50%;
+      background:rgba(59,158,255,.3);
+      width:0; height:0;
+      transform:translate(-50%,-50%);
+      animation:ripple .6s linear;
+    }
+    @keyframes ripple {
+      to { width:300px; height:300px; opacity:0; }
+    }
+
+    /* ========== TICKER ========== */
+    .ticker-wrap {
+      background:var(--yellow);
+      overflow:hidden;
+      padding:.6rem 0;
+      border-radius:0;
+      margin:0 -1.3rem;
+      position:relative; z-index:2;
+    }
+    .ticker-track {
+      display:flex; gap:2.5rem;
+      animation:ticker 18s linear infinite;
+      width:max-content;
+    }
+    .ticker-track span { font-family:'Fredoka One', cursive; font-size:1rem; color:var(--dark); white-space:nowrap; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ========== CONFETTI ========== */
+    .confetti-wrap { position:fixed; inset:0; pointer-events:none; z-index:9999; display:none; }
+    .cp {
+      position:absolute; top:-20px;
+      width:10px; height:10px;
+      border-radius:2px;
+      animation:fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform:translateY(110vh) rotate(720deg); opacity:0; }
+    }
+
+    .hint-text {
+      display: block;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      text-align:center;
+      padding:2.5rem 1rem 3.5rem;
+      font-family:'Fredoka One', cursive;
+      font-size:1.2rem;
+      color:var(--blue);
+      position:relative; z-index:1;
+    }
+
+    /* ========== FADE IN ========== */
+    .fi { opacity:0; transform:translateY(28px); transition:opacity .55s ease, transform .55s ease; }
+    .fi.on { opacity:1; transform:translateY(0); }
+  </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="starbg" id="starbg"></div>
+
+<div class="hero">
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+
+  <span class="hero-sticker">🐣</span>
+  <div class="hero-badge">📬 pesan khusus buat kamu</div>
+  <h1>Hei <span class="name">Desi</span>,<br>maafin aku ya! 🙈</h1>
+  <p class="hero-sub">Aku tau aku salah. Aku juga tau minta maaf itu nggak gampang. Tapi ini aku coba yang terbaik buat yang katanya "adek" itu hehehe🥹</p>
+  <div class="arrow-anim">scroll dulu ↓</div>
+</div>
+
+<div class="wrap" style="padding:0; max-width:100%;">
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+</div>
+
+<div class="wrap fi">
+  <div class="chip">📸 galeri</div>
+  <h2 class="sec-title">Momen Dirimu 😊</h2>
+  <div class="card">
+    <div class="pgrid">
+      <div class="pslot">
+        <img src="img/foto1.jpg" alt="Momen 1"/>
+      </div>
+      <div class="pslot">
+        <img src="img/foto2.jpeg" alt="Momen 2"/>
+      </div>
+    </div>
+    <div class="pslot-wide">
+      <img src="img/foto3.jpg" alt="Momen 3"/>
+    </div>
+  </div>
+</div>
+
+<div class="wrap fi">
+  <div class="chip teal">✨ Tentang Dirimu</div>
+  <h2 class="sec-title">Hal apa aja yang aku liat dari dirimu!</h2>
+  <div class="reason-grid">
+    <div class="reason-card">
+      <span class="rc-emoji">😂</span>
+      <span class="rc-text">Ketawamu bikin aku makin semangat buat usilin lagi wkwkwk</span>
+    </div>
+    <div class="reason-card">
+      <span class="rc-emoji">🧠</span>
+      <span class="rc-text">kamu pinter tapi nggak sombong, keren banget cihuuuuy!</span>
+    </div>
+    <div class="reason-card">
+      <span class="rc-emoji">💪</span>
+      <span class="rc-text">Kuat menghadapi aku yang kadang nyebelin ini hehehe</span>
+    </div>
+    <div class="reason-card">
+      <span class="rc-emoji">🫶</span>
+      <span class="rc-text">Perhatianmu tulus banget, aku ngerasain itu waktu liat temen-temen yang sakit</span>
+    </div>
+    <div class="reason-card">
+      <span class="rc-emoji">🌊</span>
+      <span class="rc-text">Aku gak nyangka dirimu bisa se-cegil itu</span>
+    </div>
+    <div class="reason-card">
+      <span class="rc-emoji">⭐</span>
+      <span class="rc-text">Kamu itu beda dari cewe posko yang lain, walaupun oon-nya sama hahaha </span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap fi">
+  <div class="chip teal">📸 foto lainnya</div>
+  <h2 class="sec-title">Kenangan bersama</h2>
+  <div class="card">
+    <div class="pgrid">
+      <div class="pslot">
+        <img src="img/foto4.jpeg" alt="Momen 4"/>
+      </div>
+      <div class="pslot">
+        <img src="img/foto5.jpeg" alt="Momen 5"/>
+      </div>
+    </div>
+    <div class="pslot-wide">
+      <img src="img/foto6.jpeg" alt="Momen 6"/>
+    </div>
+  </div>
+</div>
+
+<div class="wrap fi">
+  <div class="chip pink">✉️ surat dari aku</div>
+  <h2 class="sec-title">Aku mau kasih tau 🥺</h2>
+  <div class="bubble-letter">
+    <p class="sec-title">Surat ini bersifat rahasia (hanya untuk pribadi)</p>
+    <br>
+    <p>
+      Assalamualaikum <span class="hl">Desooyyy</span>, 👋
+    </p>
+    <br>
+    <p>Sebelum itu aku minta maaf ya udah bohong soal clue dari hadiah ini.</p>
+    <br>
+    <p>Pasti kaget ya tiba-tiba aku kasih parfum, hehehe. Sebenarnya, ada sedikit alasan personal di balik ini. Jujur, egoku lumayan kesenggol waktu teman dekatmu bilang kalau parfum yang aku rekomendasiin  <span class="hl">(Mykonos Enchanted)</span> itu wanginya nggak enak. Padahal, dulu di chat kamu bilang suka. Buat aku yang emang secinta itu sama dunia perparfuman, hal kayak gitu berasa banget. Parfum itu udah kayak teman hidup buatku dan ke mana-mana wajib pakai, bahkan aku udah di tahap bisa ngebayangin wanginya cuma dari baca notes (komposisi)-nya aja tanpa harus cium langsung.</p>
+    <br>
+    <p>Tapi di luar urusan parfum, tujuan utamaku nulis ini adalah karena aku nggak mau pura-pura semuanya baik-baik aja. Aku tahu aku salah, dan aku mengakuinya. Walaupun aku bukan satu-satunya pihak yang salah di cerita ini, aku sadar aku punya andil yang bikin aku dicap sebagai <span class="hl">"perusak hubungan orang".</span> Jujur, cap itu bikin aku lumayan stres pas KKN kemarin. Selama ini aku selalu dikenal sebagai cowok baik-baik yang nggak pernah aneh-aneh atau ganggu hidup orang, tapi semenjak KKN image-ku langsung hancur. Rasanya jadi beban banget, sampai aku sempat ada di titik hopeless dan mikir, "Yaudahlah, hancurin aja sekalian image-nya."</p>
+    <br>
+    <p>Lewat surat ini, aku juga mau minta maaf sebesar-besarnya karena udah bikin kamu <span class="hl">nggak nyaman selama KKN.</span> Maaf buat semua keusilanku, dari yang bercandaan biasa sampai keusilan berbau "cinta-cintaan" yang kalau dipikir-pikir lagi emang freak dan aneh banget. Aku bener-bener pengen kita selesai secara baik-baik, karena aku nggak mau membiarkan perasaan nggak enak ini berlarut-larut.</p>
+    <br>
+    <p>Terakhir, aku punya <span class="hl">temen</span> yang udah temenan sama aku dari semester 1 (udah 4 tahun lamanya), dan aku tahu banget dia lagi dekat sama kamu. Aku nggak mau nyakitin perasaan dia dan nggak mau lagi ganggu hubungan orang. Jadi, aku memutuskan buat mundur. Aku nggak akan lagi berusaha dekat, nge-chat, atau nelpon kamu lagi. Mari kita anggap hubungan kita balik lagi kayak sebelum KKN, sama-sama belum kenal satu sama lain.</p>
+    <br>
+    <p>Sebelum surat ini benar-benar selesai, aku ada pantun sedikit buat kamu:</p>
+    <br>
+    <p>Beli parfum wanginya melati,</p>
+    <p>Jatuh pecah di atas batu.</p>
+    <p>Biar teman tak sakit hati,</p>
+    <p>Aku pamit dari hidupmu.</p>
+    <br>
+    <p>Akhir kata, tolong terima parfum ini sebagai tanda permintaan maafku yang paling tulus sekaligus hadiah perpisahan. Jaga diri baik-baik ya, Desooyyy. Semoga kamu selalu bahagia.</p>
+    <br>
+    <p>Wassalamualaikum warahmatullahi wabarakatuh</p>
+
+
+
+    <div class="sender-row">
+      <div class="sender-avatar">🐻</div>
+      <div class="sender-name">
+        Papidoy
+        <small>yang lagi minta maaf ini</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap fi">
+  <div class="promise-card">
+    <div class="chip yellow">🤝 janji aku</div>
+    <h2 class="sec-title">Ini yang aku janjiin 🫡</h2>
+    <ul class="promise-list">
+      <li><span class="pi">👂</span> Aku gak bakal gangguin hidup orang lagi seperti yang dikatakan temen seposko</li>
+      <li><span class="pi">🚫</span> Nggak bakal ngulangin hal yang mengganggu dirimu lagi.</li>
+      <li><span class="pi">💬</span> Kalau ada masalah, aku bakal ngomong langsung dan gak mau dipendam lagi.</li>
+    </ul>
+        <button class="big-btn" onclick="boom(event)">
+         Aku Maafin Papidoy!
+        </button>
+        <span class="hint-text">tekan kalo iya</span>
+  </div>
+</div>
+
+<footer>
+  dibuat sambil deg-degan nunggu kamu buka ini 🐣
+</footer>
+
+<div class="confetti-wrap" id="cw"></div>
+
+<script>
+    // ===== PLAY MUSIC ON FIRST CLICK/TOUCH =====
+  document.body.addEventListener('click', function() {
+    const music = document.getElementById('bgMusic');
+    if (music.paused) {
+      music.play();
+    }
+  }, { once: true }); // { once: true } biar scriptnya cuma jalan sekali aja
+
+  // ===== STARS =====
+  const sb = document.getElementById('starbg');
+  const sc = ['#3b9eff','#00d4c8','#ff6eb4','#ffe45e','#c084fc','#7ec8f7'];
+  for (let i=0;i<28;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const sz = Math.random()*8+4;
+    s.style.cssText=`width:${sz}px;height:${sz}px;
+      background:${sc[Math.floor(Math.random()*sc.length)]};
+      top:${Math.random()*100}%;left:${Math.random()*100}%;
+      animation-duration:${Math.random()*2+1.5}s;
+      animation-delay:${Math.random()*3}s;`;
+    sb.appendChild(s);
+  }
+
+  // ===== TICKER =====
+  const msgs = ['maaf ya 🙏','aku salah 🥺','tapi boong ✨','dengerin aku dulu 🙏','please 🐣','aku tulus 😜','maaf ya 🙏','aku salah 🥺','tapi boong ✨','dengerin aku dulu 🙏','please 🐣','aku tulus 😜 '];
+  const tk = document.getElementById('ticker');
+  msgs.concat(msgs).forEach(m=>{ const s=document.createElement('span'); s.textContent=m; tk.appendChild(s); });
+
+  // ===== CONFETTI + RIPPLE =====
+  function boom(e){
+    // ripple
+    const btn=e.currentTarget;
+    const rip=document.createElement('span'); rip.className='ripple';
+    const rect=btn.getBoundingClientRect();
+    rip.style.left=(e.clientX-rect.left)+'px';
+    rip.style.top=(e.clientY-rect.top)+'px';
+    btn.appendChild(rip);
+    setTimeout(()=>rip.remove(),700);
+
+    // confetti
+    const cw=document.getElementById('cw');
+    cw.innerHTML=''; cw.style.display='block';
+    const cols=['#3b9eff','#00d4c8','#ff6eb4','#ffe45e','#c084fc','#fff','#0075ff'];
+    for(let i=0;i<100;i++){
+      const p=document.createElement('div'); p.className='cp';
+      p.style.left=Math.random()*100+'vw';
+      const sz=Math.random()*9+5;
+      p.style.width=sz+'px'; p.style.height=sz+'px';
+      p.style.background=cols[Math.floor(Math.random()*cols.length)];
+      p.style.borderRadius=Math.random()>.5?'50%':'3px';
+      p.style.animationDuration=(Math.random()*2+1.5)+'s';
+      p.style.animationDelay=(Math.random()*1.5)+'s';
+      cw.appendChild(p);
+    }
+    setTimeout(()=>cw.style.display='none',4500);
+  }
+
+  // ===== FADE IN =====
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('on'); });
+  },{threshold:.1});
+  document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
